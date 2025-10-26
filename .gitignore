@@ -1,0 +1,12 @@
+.idea
+__pycache__
+.cache
+.pytest_cache
+.nox
+parsita.egg-info
+.coverage*
+htmlcov
+coverage.xml
+build
+dist
+site
