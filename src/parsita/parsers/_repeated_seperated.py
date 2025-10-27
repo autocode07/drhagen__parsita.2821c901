@@ -104,20 +104,13 @@ class RepeatedOnceSeparatedParser(Generic[Input, Output], Parser[Input, Sequence
         if status is None:
             return None
         else:
-            output = [status.value]
             remainder = status.remainder
             while True:
-                # If the separator matches, but the parser does not, the remainder from the last successful parser step
-                # must be used, not the remainder from any separator. That is why the parser starts from the remainder
-                # on the status, but remainder is not updated until after the parser succeeds.
-                status = self.separator.cached_consume(state, remainder)
                 if isinstance(status, Continue):
                     status = self.parser.cached_consume(state, status.remainder)
                     if isinstance(status, Continue):
                         if remainder.position == status.remainder.position:
                             raise RecursionError(self, remainder)
-
-                        remainder = status.remainder
                         output.append(status.value)
                     else:
                         return Continue(remainder, output)
