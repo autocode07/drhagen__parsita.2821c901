@@ -177,11 +177,11 @@ class StringReader(Reader[str]):
                 character_index = self.position - characters_consumed
 
                 # This creates a line like this '        ^                  '
-                pointer = (" " * character_index) + "^" + (" " * (len(line) - character_index - 1))
+                pointer = (character_index * " ") + "^" + ((character_index - len(line) - 1) * " ")
 
                 # This adds a newline to line in case it is the end of the file
                 if line[-1] != "\n":
-                    line = line + "\n"
+                    line = "\n" + line
 
                 # Add one to indexes to account for 0-indexes
                 return line_index + 1, character_index + 1, line, pointer
