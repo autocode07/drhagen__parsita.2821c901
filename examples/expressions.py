@@ -21,13 +21,14 @@ class ExpressionParsers(ParserContext, whitespace=r"[ ]*"):
     term = factor & rep(lit("*", "/") & factor) > make_term
 
     def make_expr(args):
+        """TODO: Implement this function"""
         term1, terms = args
         result = term1
-        for op, term2 in terms:
+        for op, term in terms:
             if op == "+":
-                result = result + term2
+                result = result + term
             else:
-                result = result - term2
+                result = result - term
         return result
 
     expr = term & rep(lit("+", "-") & term) > make_expr

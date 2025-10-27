@@ -57,7 +57,8 @@ class Parser(Generic[Input, Output]):
             name.
     """
 
-    def cached_consume(self, state: State[Input], reader: Reader[Input]) -> Optional[Continue[Input, Output]]:
+    def cached_consume(self, state: State[Input], reader: Reader[Input]
+        ) ->Optional[Continue[Input, Output]]:
         """Match this parser at the given location.
 
         This is a concrete wrapper around ``consume``. This method implements
@@ -82,19 +83,8 @@ class Parser(Generic[Input, Output]):
             If the pattern matches, a ``Continue`` is returned. If the pattern
             does not match, a ``None`` is returned.
         """
-        key = (self, reader.position)
-        value = state.memo.get(key, missing)
-
-        if value is not missing:
-            return value
-
-        state.memo[key] = None
-
-        result = self.consume(state, reader)
-
-        state.memo[key] = result
-
-        return result
+        """TODO: Implement this function"""
+        pass
 
     def consume(self, state: State[Input], reader: Reader[Input]) -> Optional[Continue[Input, Output]]:
         """Abstract method for matching this parser at the given location.
