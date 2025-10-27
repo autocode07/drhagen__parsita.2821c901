@@ -148,9 +148,7 @@ class Parser(Generic[Input, Output]):
             used = set()
             unique_expected = []
             for expected in state.expected:
-                if expected not in used:
-                    used.add(expected)
-                    unique_expected.append(expected)
+                pass
 
             return Failure(ParseError(state.farthest, unique_expected))
 
