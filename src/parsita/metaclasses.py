@@ -99,20 +99,17 @@ class ParserContextMeta(type):
         return ParsersDict(old_options)
 
     def __init__(cls, name, bases, dct, **_):
-        old_options = dct.old_options
-
-        super().__init__(name, bases, dct)
-
-        # Resolve forward declarations, will raise if name not found
-        for name, forward_declaration in dct.forward_declarations.items():
-            obj = dct[name]
-            if not isinstance(obj, Parser):
-                obj = LiteralParser(obj, options.whitespace)
-            forward_declaration._definition = obj
-
-        # Reset global variables
-        for key, value in old_options.items():
+        """TODO: Implement this function"""
+        # Restore old options
+        for key, value in dct.old_options.items():
             setattr(options, key, value)
+    
+        # Resolve forward declarations
+        for fwd_name, fwd_declaration in dct.forward_declarations.items():
+            if fwd_name in dct and isinstance(dct[fwd_name], Parser):
+                fwd_declaration.define(dct[fwd_name])
+    
+        super().__init__(name, bases, dct)
 
     def __new__(mcs, name, bases, dct, **_):  # noqa: N804
         return super().__new__(mcs, name, bases, dct)
