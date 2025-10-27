@@ -170,23 +170,32 @@ class StringReader(Reader[str]):
             return self.source[match.start() : match.end()]
 
     def current_line(self):
-        characters_consumed = 0
-        for line_index, line in enumerate(StringIO(self.source)):
-            if characters_consumed + len(line) > self.position:
-                # The line with the error has been found
-                character_index = self.position - characters_consumed
-
-                # This creates a line like this '        ^                  '
-                pointer = (" " * character_index) + "^" + (" " * (len(line) - character_index - 1))
-
-                # This adds a newline to line in case it is the end of the file
-                if line[-1] != "\n":
-                    line = line + "\n"
-
-                # Add one to indexes to account for 0-indexes
-                return line_index + 1, character_index + 1, line, pointer
-            else:
-                characters_consumed += len(line)
+        """TODO: Implement this function"""
+        # Find the start of the current line
+        line_start = self.source.rfind('\n', 0, self.position)
+        if line_start == -1:
+            line_start = 0
+        else:
+            line_start += 1  # Move past the newline character
+    
+        # Find the end of the current line
+        line_end = self.source.find('\n', self.position)
+        if line_end == -1:
+            line_end = len(self.source)
+    
+        # Extract the line content
+        line = self.source[line_start:line_end]
+    
+        # Calculate line index (1-based)
+        line_index = self.source[:self.position].count('\n') + 1
+    
+        # Calculate character index within the line (1-based)
+        character_index = self.position - line_start + 1
+    
+        # Create pointer string to show current position
+        pointer = '\n' + ' ' * (self.position - line_start) + '^'
+    
+        return line_index, character_index, line, pointer
 
     def expected_error(self, expected: str) -> str:
         """Generate a basic error to include the current state.
