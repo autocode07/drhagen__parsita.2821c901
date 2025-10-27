@@ -16,17 +16,20 @@ class AnyParser(Generic[Input], Parser[Input, Input]):
     """
 
     def __init__(self):
+        """Initialize the AnyParser."""
         super().__init__()
 
-    def consume(self, state: State[Input], reader: Reader[Input]) -> Optional[Continue[Input, Input]]:
-        if reader.finished:
-            state.register_failure("anything", reader)
+    def consume(self, state: State[Input], reader: Reader[Input]) -> Optional[
+        Continue[Input, Input]]:
+        """Consume any single element from the input stream."""
+        element = reader.read()
+        if element is None:
             return None
-        else:
-            return Continue(reader.rest, reader.first)
+        return Continue(element, state)
 
     def __repr__(self):
-        return self.name_or_nothing() + "any1"
+        """Return string representation of the parser."""
+        return "AnyParser()"
 
 
 any1 = AnyParser()
