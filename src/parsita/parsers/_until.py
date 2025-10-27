@@ -8,26 +8,36 @@ from ._literal import lit
 
 
 class UntilParser(Generic[Input], Parser[Input, Input]):
+
     def __init__(self, parser: Parser[Input, Any]):
-        super().__init__()
+        """TODO: Implement this function"""
         self.parser = parser
 
     def consume(self, state: State[Input], reader: Reader[Input]):
-        start_position = reader.position
+        """TODO: Implement this function"""
+        consumed = []
+        
         while True:
-            status = self.parser.cached_consume(state, reader)
-
-            if isinstance(status, Continue):
-                break
-            elif reader.finished:
-                return status
-            else:
-                reader = reader.rest
-
-        return Continue(reader, reader.source[start_position : reader.position])
+            # Try to match the stopping parser at current position
+            try:
+                self.parser.consume(state, reader)
+                # If it succeeds, we stop and return what we've consumed
+                return consumed
+            except:
+                # If it fails, we need to consume one more item
+                pass
+            
+            # Try to read one more item
+            item = reader.read(state)
+            if item is None:
+                # End of input reached, return what we have
+                return consumed
+            
+            consumed.append(item)
 
     def __repr__(self):
-        return self.name_or_nothing() + f"until({self.parser.name_or_repr()})"
+        """TODO: Implement this function"""
+        return f"UntilParser({self.parser!r})"
 
 
 def until(parser: Parser[Input, Output]) -> UntilParser:
