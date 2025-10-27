@@ -171,22 +171,6 @@ class StringReader(Reader[str]):
 
     def current_line(self):
         characters_consumed = 0
-        for line_index, line in enumerate(StringIO(self.source)):
-            if characters_consumed + len(line) > self.position:
-                # The line with the error has been found
-                character_index = self.position - characters_consumed
-
-                # This creates a line like this '        ^                  '
-                pointer = (" " * character_index) + "^" + (" " * (len(line) - character_index - 1))
-
-                # This adds a newline to line in case it is the end of the file
-                if line[-1] != "\n":
-                    line = line + "\n"
-
-                # Add one to indexes to account for 0-indexes
-                return line_index + 1, character_index + 1, line, pointer
-            else:
-                characters_consumed += len(line)
 
     def expected_error(self, expected: str) -> str:
         """Generate a basic error to include the current state.
