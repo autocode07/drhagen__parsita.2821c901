@@ -15,14 +15,6 @@ class SequentialParser(Generic[Input], Parser[Input, List[Any]]):  # Type of thi
         output = []
         remainder = reader
 
-        for parser in self.parsers:
-            status = parser.cached_consume(state, remainder)
-            if isinstance(status, Continue):
-                output.append(status.value)
-                remainder = status.remainder
-            else:
-                return None
-
         return Continue(remainder, output)
 
     def __repr__(self):
