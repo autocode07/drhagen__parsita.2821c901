@@ -7,14 +7,19 @@ from ._base import Parser
 
 
 class SuccessParser(Generic[Input, Output], Parser[Any, Output]):
+
     def __init__(self, value: Output):
+        """TODO: Implement this function"""
         super().__init__()
         self.value = value
 
-    def consume(self, state: State[Input], reader: Reader[Input]) -> Continue[Input, Output]:
-        return Continue(reader, self.value)
+    def consume(self, state: State[Input], reader: Reader[Input]) -> Continue[
+        Input, Output]:
+        """TODO: Implement this function"""
+        return Continue(self.value, reader)
 
     def __repr__(self):
+        """TODO: Implement this function"""
         return self.name_or_nothing() + f"success({self.value!r})"
 
 
